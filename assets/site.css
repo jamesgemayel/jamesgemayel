@@ -552,6 +552,24 @@ a.pager__link:hover .pager__title { text-decoration: underline; text-underline-o
   .pager__up { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
 }
 
+/* ---------- Company logos (practice) ---------- */
+.row--logo .row__thumb { background: var(--jg-paper); box-shadow: inset 0 0 0 1px var(--jg-line); }
+.row--logo .row__thumb img { object-fit: contain; padding: 14% 16%; filter: none !important; transform: none !important; }
+
+.p-head { position: relative; }
+.p-head__logo {
+  position: absolute;
+  right: var(--g);
+  bottom: clamp(1.5rem, 3vw, 2.5rem);
+  width: clamp(6rem, 14vw, 12rem);
+}
+.p-head__logo img { display: block; width: 100%; height: auto; max-height: 6.5rem; object-fit: contain; object-position: right bottom; }
+
+@media (max-width: 640px) {
+  .p-head__logo { position: static; width: 7rem; margin-top: 1.25rem; }
+  .p-head__logo img { object-position: left bottom; max-height: 6rem; }
+}
+
 /* ---------- Galleries ---------- */
 
 /* Justified rows: every image keeps its proportions, rows fill the width,
