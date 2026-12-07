@@ -488,12 +488,56 @@ input[type="checkbox"]:focus-visible {
   object-fit: contain !important;
 }
 
-/* Logo strip: keep the logos whole */
-.features03 .item-wrapper:not(:has(.item-content)) .item-img,
-.features03 .item-wrapper:not(:has(.item-content)) .item-img img {
+/* Logo strip on the home page: keep the logos whole */
+#features03-a4 .item-img,
+#features03-a4 .item-img img {
   height: auto !important;
   max-height: 140px;
   object-fit: contain !important;
+}
+
+/* Photo and drawing galleries on project pages: larger images, tighter spacing */
+.features03 .item-wrapper:not(:has(.item-footer)) .item-img,
+.features03 .item-wrapper:not(:has(.item-footer)) .item-img img {
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+}
+
+.features03:not(:has(.item-footer)):not(#features03-a4) {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.features03:not(:has(.item-footer)):not(#features03-a4) .container-fluid {
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+}
+
+.features03:not(:has(.item-footer)):not(#features03-a4) .row {
+  margin-left: -0.375rem !important;
+  margin-right: -0.375rem !important;
+}
+
+.features03:not(:has(.item-footer)):not(#features03-a4) .item {
+  padding-left: 0.375rem !important;
+  padding-right: 0.375rem !important;
+  margin-bottom: 0.75rem !important;
+}
+
+.features03:not(:has(.item-footer)):not(#features03-a4) .item-img {
+  margin-bottom: 0.4rem !important;
+}
+
+/* rows that hold only images have an empty heading block; drop its gap */
+.features03 .row.mb-5:not(:has(.mbr-section-head)) {
+  margin-bottom: 0 !important;
+}
+
+/* the intro block above the first gallery keeps breathing room */
+.features03 .row.mb-5:has(.mbr-section-head) {
+  margin-bottom: 2.25rem !important;
+  padding-top: var(--jg-section);
 }
 
 /* FAQ flows straight into the form */
