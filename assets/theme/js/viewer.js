@@ -30,9 +30,9 @@
   }
 
   function captionFor(img) {
-    var item = img.closest('.item, .item-wrapper, .card, .embla__slide');
+    var item = img.closest('.jg-tile, .item, .item-wrapper, .card, .embla__slide');
     if (item) {
-      var t = item.querySelector('.item-title, .card-title, .mbr-gallery-title');
+      var t = item.querySelector('.jg-tile__title, .item-title, .card-title, .mbr-gallery-title');
       if (t && t.textContent.trim()) return t.textContent.trim().replace(/\s+/g, ' ');
     }
     var alt = (img.getAttribute('alt') || '').trim();

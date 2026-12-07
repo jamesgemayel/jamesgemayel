@@ -577,6 +577,208 @@ input[type="checkbox"]:focus-visible {
   object-fit: contain !important;
 }
 
+/* ---------- Project pages: intro and justified galleries ---------- */
+
+.jg-project {
+  background: var(--jg-paper);
+  padding: var(--jg-section) 0 calc(var(--jg-section) * 0.6);
+}
+
+.jg-project__inner {
+  padding: 0 1rem;
+}
+
+.jg-project__intro {
+  max-width: 68ch;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+}
+
+.jg-project__intro h1 {
+  font-family: var(--jg-display);
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--jg-ink);
+  margin: 0 0 1.25rem;
+}
+
+.jg-project__intro p {
+  font-family: var(--jg-text);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: #3a3a3a;
+  margin: 0;
+}
+
+.jg-project__intro a,
+.jg-gallery__text a {
+  color: var(--jg-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.jg-gallery__heading {
+  font-family: var(--jg-display);
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  letter-spacing: 0.03em;
+  color: var(--jg-ink);
+  margin: 2.75rem 0 1rem;
+}
+
+.jg-gallery__text {
+  max-width: 68ch;
+  margin: -0.5rem 0 1rem;
+  color: #3a3a3a;
+}
+
+/* Justified rows: every image keeps its proportions, rows fill the width,
+   and each row's height adapts to the images in it. */
+.jg-gallery {
+  --h: 230px;
+  --gap: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+}
+
+.jg-gallery::after {
+  content: '';
+  flex-grow: 1000000;
+}
+
+.jg-tile {
+  flex: calc(var(--r) * 1000) 1 calc(var(--r) * var(--h));
+  margin: 0;
+  min-width: 0;
+}
+
+.jg-tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--r);
+  background: var(--jg-mist);
+}
+
+.jg-tile figcaption {
+  padding-top: 0.45rem;
+  line-height: 1.2;
+}
+
+.jg-tile__title {
+  display: block;
+  font-family: var(--jg-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--jg-graphite);
+}
+
+.jg-tile__meta {
+  display: block;
+  font-family: var(--jg-text);
+  font-size: 0.85rem;
+  color: var(--jg-stone);
+  margin-top: 0.15rem;
+}
+
+@media (min-width: 1600px) {
+  .jg-gallery { --h: 290px; }
+}
+
+@media (max-width: 767px) {
+  .jg-gallery { --h: 105px; --gap: 6px; }
+  .jg-project__inner { padding: 0 0.75rem; }
+  .jg-tile__title { font-size: 0.95rem; }
+}
+
+/* ---------- End of project pages: next / all work / previous ---------- */
+
+.jg-next {
+  background: var(--jg-mist);
+  padding: 2.5rem 1rem 2rem;
+}
+
+.jg-next__inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.jg-next__link {
+  font-family: var(--jg-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+  color: var(--jg-ink) !important;
+  text-decoration: none;
+}
+
+.jg-next__link:hover {
+  color: var(--jg-graphite) !important;
+}
+
+.jg-next__label {
+  display: block;
+  font-family: var(--jg-text);
+  font-size: 0.85rem;
+  letter-spacing: 0;
+  color: var(--jg-stone);
+  margin-bottom: 0.2rem;
+}
+
+.jg-next__nextlink {
+  text-align: right;
+}
+
+.jg-next__all {
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  padding: 0.75rem 1.5rem 0.6rem;
+  border-radius: 999px;
+  background: var(--jg-graphite);
+  color: #ffffff !important;
+}
+
+.jg-next__all:hover {
+  background: var(--jg-ink);
+  color: #ffffff !important;
+}
+
+.jg-next__contact {
+  max-width: 1200px;
+  margin: 2rem auto 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--jg-line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-size: 0.95rem;
+  color: #3a3a3a;
+}
+
+.jg-next__contact a {
+  color: var(--jg-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .jg-next__inner {
+    grid-template-columns: 1fr 1fr;
+  }
+  .jg-next__all {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+  }
+  .jg-next__link { font-size: 1.25rem; }
+}
+
 /* ---------- Full-screen image viewer ---------- */
 
 .jg-zoomable {
