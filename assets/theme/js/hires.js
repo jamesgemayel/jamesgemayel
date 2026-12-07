@@ -1,0 +1,27 @@
+/* Larger versions of displayed images, generated from assets/images. */
+window.JG_HIRES = {
+"1-1024x576.webp": "1-2000x1125.webp",
+"1enscape-2025-03-14-11-31-29-1024x510.webp": "1enscape-2025-03-14-11-31-29-1900x946.webp",
+"1enscape-2025-03-14-11-31-29-732x364.webp": "1enscape-2025-03-14-11-31-29-1900x946.webp",
+"all-page-114-732x356.webp": "all-page-114-732x515.webp",
+"all-page-289-1024x669.webp": "all-page-289-2000x1306.webp",
+"all-page-53-732x500.webp": "all-page-53-732x978.webp",
+"binder1-page-6-732x518.webp": "binder1-page-6-766x542.webp",
+"binder1-page-7-732x517.webp": "binder1-page-7-732x604.webp",
+"binder1-page-7-766x542.webp": "binder1-page-7-732x604.webp",
+"enscape-2025-02-25-00-15-30-732x412.webp": "enscape-2025-02-25-00-15-30-2000x1125.webp",
+"enscape-2025-03-03-19-34-113-732x361.webp": "enscape-2025-03-03-19-34-113-1024x504.webp",
+"enscape-2025-03-03-21-50-293-816x406.webp": "enscape-2025-03-03-21-50-293-1024x510.webp",
+"enscape-2025-03-04-16-36-21-732x364.webp": "enscape-2025-03-04-16-36-21-2000x995.webp",
+"enscape-2025-03-04-16-36-37-732x364.webp": "enscape-2025-03-04-16-36-37-2000x995.webp",
+"enscape-2025-03-10-22-00-36-1024x576.webp": "enscape-2025-03-10-22-00-36-1920x1080.webp",
+"enscape-2025-03-10-22-00-36-732x412.webp": "enscape-2025-03-10-22-00-36-1920x1080.webp",
+"enscape-2025-03-13-16-02-20-732x446.webp": "enscape-2025-03-13-16-02-20-1024x624.webp",
+"james-gemayel-logo-256x211.png": "james-gemayel-logo-732x604.webp",
+"james-gemayel-logo-256x211.webp": "james-gemayel-logo-732x604.webp",
+"photo-2025-03-06-13-19-10-11-732x548.webp": "photo-2025-03-06-13-19-10-11-2000x1499.webp",
+"photo-2025-03-06-13-19-10-11-732x549.webp": "photo-2025-03-06-13-19-10-11-2000x1499.webp",
+"photo-2025-03-06-21-16-32-732x549.webp": "photo-2025-03-06-21-16-32-1280x960.webp",
+"photo-2025-03-06-22-05-10-11-732x549.webp": "photo-2025-03-06-22-05-10-11-1280x960.webp",
+"whatsapp-image-2025-01-23-at-9.17.11-pm-732x412.webp": "whatsapp-image-2025-01-23-at-9.17.11-pm-1280x720.webp"
+};
