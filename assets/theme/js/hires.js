@@ -1,5 +1,6 @@
 /* Full-resolution versions of displayed images. Each was checked to show the same picture. */
 window.JG_HIRES = {
+"colab-small-warehouse-766x543.webp": "full/colab-small-warehouse-766x543.webp",
 "1-1024x576.webp": "full/1-1024x576.webp",
 "1enscape-2025-03-14-11-31-29-1024x510.webp": "full/1enscape-2025-03-14-11-31-29-1024x510.webp",
 "1enscape-2025-03-14-11-31-29-732x364.webp": "full/1enscape-2025-03-14-11-31-29-732x364.webp",
@@ -50,7 +51,6 @@ window.JG_HIRES = {
 "binder1-page-10-732x603.webp": "full/binder1-page-10-732x603.webp",
 "binder1-page-10-766x542.webp": "full/binder1-page-10-766x542.webp",
 "binder1-page-11-732x604.webp": "full/binder1-page-11-732x604.webp",
-"binder1-page-11-766x542.webp": "full/binder1-page-11-766x542.webp",
 "binder1-page-12-732x604.webp": "full/binder1-page-12-732x604.webp",
 "binder1-page-12-766x542.webp": "full/binder1-page-12-766x542.webp",
 "binder1-page-13-732x604.webp": "full/binder1-page-13-732x604.webp",
