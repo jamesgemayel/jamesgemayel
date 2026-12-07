@@ -249,13 +249,17 @@ a:focus-visible, button:focus-visible {
   padding: clamp(3rem, 6vw, 5.5rem) var(--g) 0;
 }
 
-.group { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.group {
+  display: grid;
+  grid-template-columns: minmax(7rem, 12rem) 1fr;
+  gap: 0.75rem var(--g);
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
 
 .group__head {
-  display: flex;
-  align-items: baseline;
-  gap: 1rem;
-  margin-bottom: 0.9rem;
+  align-self: start;
+  position: sticky;
+  top: calc(var(--nav-h) + 1rem);
 }
 
 .group__head h3 {
@@ -265,24 +269,28 @@ a:focus-visible, button:focus-visible {
   line-height: 1;
 }
 
-.group__head p { margin: 0; font-size: 0.8rem; color: var(--jg-stone); }
+.group__head p { margin: 0.35rem 0 0; font-size: 0.78rem; color: var(--jg-stone); max-width: 20ch; }
 
-.cards {
+.rows { border-bottom: 1px solid var(--jg-line); }
+
+.row__link {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 23rem), 1fr));
-  gap: 1.6rem 10px;
+  grid-template-columns: clamp(12rem, 34vw, 30rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2.25rem);
+  padding: 10px 0;
+  border-top: 1px solid var(--jg-line);
+  text-decoration: none;
 }
 
-.card a { display: block; text-decoration: none; }
-
-.card__img {
+.row__thumb {
   display: block;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   background: var(--jg-mist);
 }
 
-.card__img img {
+.row__thumb img {
   display: block;
   width: 100%;
   height: 100%;
@@ -290,24 +298,25 @@ a:focus-visible, button:focus-visible {
   transition: transform 0.5s ease;
 }
 
-.card__title {
+.row__text { display: block; min-width: 0; }
+
+.row__title {
   display: block;
-  margin-top: 0.55rem;
   font-family: var(--jg-display);
-  font-size: 1.3rem;
-  letter-spacing: 0.03em;
-  line-height: 1.05;
+  font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+  line-height: 0.95;
+  letter-spacing: 0.015em;
 }
 
-.card__meta { display: block; font-size: 0.78rem; color: var(--jg-stone); margin-top: 0.1rem; }
+.row__meta { display: block; margin-top: 0.35rem; font-size: 0.8rem; color: var(--jg-stone); }
 
 @media (hover: hover) {
-  .card a:hover .card__img img { transform: scale(1.03); }
-  .card a:hover .card__title { text-decoration: underline; text-underline-offset: 3px; }
+  .row__link:hover .row__thumb img { transform: scale(1.03); }
+  .row__link:hover .row__title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 }
 
-.card--logo .card__img { background: var(--jg-paper); box-shadow: inset 0 0 0 1px var(--jg-line); }
-.card--logo .card__img img { object-fit: contain; padding: 27% 30%; transform: none !important; }
+.row--logo .row__thumb { background: var(--jg-paper); box-shadow: inset 0 0 0 1px var(--jg-line); }
+.row--logo .row__thumb img { object-fit: contain; padding: 17% 24%; transform: none !important; }
 
 /* ---------- Home: about ---------- */
 .about__grid {
@@ -515,6 +524,9 @@ a.pager__link:hover .pager__title { text-decoration: underline; text-underline-o
 /* ---------- Small screens ---------- */
 @media (max-width: 900px) {
   .intro { grid-template-columns: 1fr; }
+  .group { grid-template-columns: 1fr; }
+  .group__head { position: static; display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
+  .group__head p { max-width: none; margin: 0; }
   .about__grid { grid-template-columns: minmax(0, 1fr); }
   .about__photo { max-width: 20rem; }
   .cv { grid-template-columns: 1fr; }
@@ -523,9 +535,9 @@ a.pager__link:hover .pager__title { text-decoration: underline; text-underline-o
 
 @media (max-width: 640px) {
   :root { --nav-h: 3.5rem; }
-  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 8px; }
-  .card__title { font-size: 1.1rem; }
-  .group__head { flex-wrap: wrap; gap: 0.2rem 0.75rem; }
+  .row__link { grid-template-columns: 46% minmax(0, 1fr); gap: 0.9rem; padding: 8px 0; }
+  .row__title { font-size: 1.3rem; }
+  .row__meta { font-size: 0.74rem; }
   .site-nav__name { font-size: 1.35rem; }
   .site-nav ul { gap: 0.9rem; }
   .site-nav ul a { font-size: 1.12rem; }
