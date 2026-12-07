@@ -1,0 +1,515 @@
+/*
+  refresh.css: design polish layered on top of the original Mobirise theme.
+  Keeps the site's language (Bebas Neue display type, white and stone greys,
+  pill buttons, line-drawing imagery) and fixes readability and consistency.
+*/
+
+@font-face {
+  font-family: 'Bebas Neue';
+  src: url('../../fonts/bebas-neue-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Archivo';
+  src: url('../../fonts/archivo-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Archivo';
+  src: url('../../fonts/archivo-latin-400-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Archivo';
+  src: url('../../fonts/archivo-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Archivo';
+  src: url('../../fonts/archivo-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --jg-paper: #ffffff;
+  --jg-mist: #edefea;
+  --jg-ink: #232323;
+  --jg-graphite: #4f4f4f;
+  --jg-stone: #8a8a86;
+  --jg-line: #d8dad4;
+  --jg-display: 'Bebas Neue', 'Arial Narrow', sans-serif;
+  --jg-text: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --jg-section: clamp(3rem, 5.5vw, 4.75rem);
+}
+
+body {
+  font-family: var(--jg-text);
+  color: var(--jg-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Reading text: readable face, comfortable measure ---------- */
+
+.mbr-text,
+.mbr-section-subtitle,
+.form-control,
+.textGDPR,
+.cookies-alert-container,
+.cookies-alert-container p,
+.panel-body,
+.panel-text,
+.card-text,
+.list .mbr-text,
+.list .mbr-text a {
+  font-family: var(--jg-text) !important;
+  letter-spacing: 0;
+}
+
+p.mbr-text,
+.panel-text,
+.panel-body p {
+  font-size: 1rem !important;
+  line-height: 1.7 !important;
+  color: #3a3a3a;
+}
+
+.mbr-section-subtitle {
+  font-size: 1.05rem !important;
+  line-height: 1.75 !important;
+  color: #3a3a3a;
+  max-width: 68ch;
+}
+
+.mbr-section-subtitle.align-center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.article07 .mbr-text,
+.article05 .mbr-text,
+.article2 .mbr-text {
+  max-width: 68ch;
+}
+
+/* ---------- Display type: Bebas Neue, one scale ---------- */
+
+.display-1,
+.display-2,
+.mbr-section-title,
+.card-title,
+.item-title,
+.navbar-caption,
+.nav-link,
+.btn {
+  font-family: var(--jg-display) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.02em;
+}
+
+.display-1 strong,
+.display-2 strong,
+.mbr-section-title strong,
+.card-title strong,
+.item-title strong {
+  font-weight: 400;
+}
+
+h1.display-2,
+h2.display-2,
+h3.display-2,
+h4.display-2,
+.mbr-section-title.display-2,
+.card-title.display-2 {
+  font-size: clamp(2.4rem, 4.2vw, 3.6rem) !important;
+  line-height: 1 !important;
+  color: var(--jg-ink) !important;
+}
+
+.mbr-section-title {
+  text-wrap: balance;
+}
+
+/* Headings written in lowercase in the editor ("more about me") read as one style */
+.article05 .mbr-section-title,
+.article05 .card-title {
+  text-transform: uppercase;
+}
+
+/* ---------- Sections: one vertical rhythm ---------- */
+
+.article07,
+.article05,
+.article2,
+.features037,
+.gallery09,
+.list1,
+.form5,
+.contacts02 {
+  padding-top: var(--jg-section) !important;
+  padding-bottom: var(--jg-section) !important;
+}
+
+.form5 {
+  padding-bottom: calc(var(--jg-section) / 2) !important;
+}
+.contacts02 {
+  padding-top: calc(var(--jg-section) / 2) !important;
+}
+
+.mbr-section-head.mb-5 {
+  margin-bottom: 2.5rem !important;
+}
+
+/* ---------- Project cards: equal frames, aligned buttons ---------- */
+
+.features03 .item-wrapper {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.features03 .item-wrapper:has(.item-footer) .item-img {
+  height: auto !important;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--jg-mist);
+}
+
+.features03 .item-wrapper:has(.item-footer) .item-img > a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.features03 .item-wrapper:has(.item-footer) .item-img img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  display: block;
+}
+
+/* Logos and transparent drawings sit on white instead of being cropped */
+.features03 .item-img img[src*="logo"],
+.features03 .item-img img[src*="dar-01"] {
+  object-fit: contain;
+  background: var(--jg-paper);
+  padding: 4%;
+}
+
+.features03 .item-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.features03 .item-content .item-title {
+  font-size: clamp(1.5rem, 2vw, 1.9rem) !important;
+  line-height: 1.05 !important;
+  margin-bottom: 0.35rem !important;
+  text-transform: uppercase;
+}
+
+.features03 .item-content .item-title a {
+  color: var(--jg-ink) !important;
+}
+
+/* Course and location lines under each project title */
+.features03 .item-content p.mbr-text {
+  font-family: var(--jg-display) !important;
+  font-size: 1.05rem !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--jg-stone);
+  margin-bottom: 0.15rem !important;
+}
+
+.features03 .item-content .item-footer {
+  margin-top: auto;
+  padding-top: 0.9rem;
+}
+
+.features03 .item {
+  margin-bottom: 3rem !important;
+}
+
+/* Captions under photos on project pages */
+.features03 .item-content .item-title.display-4 {
+  font-size: 1.2rem !important;
+  letter-spacing: 0.05em;
+  color: var(--jg-graphite);
+  margin-top: 0.25rem !important;
+}
+
+/* Two projects per row on phones instead of one long column */
+@media (max-width: 767px) {
+  .features03 .row > .item.col-12 {
+    flex: 0 0 50%;
+    max-width: 50%;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  .features03 .container-fluid {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .features03 .item {
+    margin-bottom: 2rem !important;
+  }
+  .features03 .item-content .item-title {
+    font-size: 1.35rem !important;
+  }
+  .features03 .item-content p.mbr-text {
+    font-size: 0.95rem !important;
+  }
+  .features03 .item-btn {
+    padding: 0.45rem 1rem !important;
+  }
+}
+
+/* ---------- Buttons: one pill everywhere ---------- */
+
+.btn {
+  border-radius: 999px !important;
+  font-size: 1.15rem !important;
+  line-height: 1 !important;
+  letter-spacing: 0.06em;
+  padding: 0.7rem 1.5rem !important;
+  min-height: 0 !important;
+  margin-left: 0 !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-primary,
+.btn-primary:active,
+.btn-black,
+.btn-secondary {
+  background-color: var(--jg-graphite) !important;
+  border-color: var(--jg-graphite) !important;
+  color: #ffffff !important;
+}
+
+.btn-primary:hover,
+.btn-black:hover,
+.btn-secondary:hover {
+  background-color: var(--jg-ink) !important;
+  border-color: var(--jg-ink) !important;
+}
+
+a:focus-visible,
+.btn:focus-visible,
+.form-control:focus-visible,
+input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--jg-ink) !important;
+  outline-offset: 3px;
+  box-shadow: none !important;
+}
+
+/* ---------- Navigation ---------- */
+
+.menu .navbar {
+  border-bottom: 1px solid var(--jg-line);
+}
+
+.menu .nav-link {
+  font-size: 1.15rem !important;
+  letter-spacing: 0.06em;
+}
+
+.menu .navbar-caption {
+  font-size: 1.4rem !important;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- FAQ ---------- */
+
+.list1 .panel-group .card,
+.list1 .card {
+  border: 0 !important;
+  border-bottom: 1px solid var(--jg-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+.list1 .panel-title-edit,
+.list1 .card-header h6,
+.list1 .panel-title {
+  font-family: var(--jg-display) !important;
+  font-size: 1.5rem !important;
+  letter-spacing: 0.03em;
+}
+
+/* ---------- Contact form ---------- */
+
+.form5 .form-control {
+  border-radius: 999px;
+  border: 1px solid var(--jg-line) !important;
+  background: var(--jg-paper) !important;
+  box-shadow: none !important;
+  padding: 0.85rem 1.25rem !important;
+  font-size: 1rem !important;
+  color: var(--jg-ink) !important;
+}
+
+.form5 textarea.form-control {
+  border-radius: 1.25rem;
+  min-height: 9rem;
+}
+
+.form5 .form-control:focus {
+  border-color: var(--jg-graphite) !important;
+}
+
+.form5 .gdpr-block {
+  display: block;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.form5 .textGDPR {
+  font-size: 0.9rem !important;
+  color: var(--jg-stone) !important;
+}
+
+.form5 .textGDPR a {
+  color: var(--jg-graphite) !important;
+}
+
+/* ---------- Contact details ---------- */
+
+.contacts02 .card-wrapper {
+  border: 1px solid var(--jg-line);
+  border-radius: 0;
+  background: var(--jg-paper) !important;
+}
+
+.contacts02 .list .mbr-text {
+  font-size: 1rem !important;
+  line-height: 2 !important;
+}
+
+.contacts02 .list .mbr-text a {
+  color: var(--jg-ink) !important;
+}
+
+/* ---------- Footer: slimmer, same stone tone ---------- */
+
+.footer2 {
+  padding-top: 1.75rem !important;
+  padding-bottom: 1.75rem !important;
+  background-color: #6f6f6b !important;
+}
+
+.footer2 .copyright,
+.footer2 .row-links-soc-item,
+.footer2 .row-links-soc-item a {
+  font-family: var(--jg-display) !important;
+  font-size: 1.15rem !important;
+  letter-spacing: 0.06em;
+  color: #ffffff !important;
+}
+
+.footer2 .row-links-soc-item a:hover {
+  opacity: 0.7;
+}
+
+.footer2 .mt-2 {
+  margin-top: 0 !important;
+}
+.footer2 .mb-3 {
+  margin-bottom: 0 !important;
+}
+
+/* ---------- Cookie notice ---------- */
+
+.cookies-alert-container {
+  font-size: 0.95rem;
+}
+
+/* ---------- Small alignment fixes ---------- */
+
+.mbr-section-btn {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 0.78rem 1.6rem 0.62rem !important; /* Bebas Neue sits high in its box */
+}
+
+.item-title a,
+.footer2 a,
+.menu .nav-link {
+  text-decoration: none !important;
+  background-image: none !important;
+}
+
+.features037 .mbr-text,
+.features037 .card-text,
+.features037 p {
+  font-family: var(--jg-text) !important;
+  font-size: 1rem !important;
+  line-height: 1.7 !important;
+  color: #3a3a3a;
+}
+
+.features037 .card-title,
+.features037 h4,
+.features037 h5 {
+  font-family: var(--jg-display) !important;
+  font-size: 1.6rem !important;
+  letter-spacing: 0.03em;
+}
+
+.btn p {
+  margin: 0 !important;
+  line-height: 1 !important;
+  font: inherit;
+}
+
+/* Photo grids on project pages: show each photo whole, top-aligned */
+.features03 .item-wrapper:has(.item-content):not(:has(.item-footer)) .item-img,
+.features03 .item-wrapper:has(.item-content):not(:has(.item-footer)) .item-img img {
+  height: auto !important;
+  object-fit: contain !important;
+}
+
+/* Logo strip: keep the logos whole */
+.features03 .item-wrapper:not(:has(.item-content)) .item-img,
+.features03 .item-wrapper:not(:has(.item-content)) .item-img img {
+  height: auto !important;
+  max-height: 140px;
+  object-fit: contain !important;
+}
+
+/* FAQ flows straight into the form */
+.list1 + .form5 {
+  padding-top: calc(var(--jg-section) / 2) !important;
+}
+
+/* ---------- Motion preference ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
