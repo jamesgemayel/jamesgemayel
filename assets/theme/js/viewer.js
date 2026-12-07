@@ -9,7 +9,7 @@
   'use strict';
 
   var HIRES = window.JG_HIRES || {};
-  var SKIP = '.menu, .footer2, .social02, .contacts02, .form5, .navbar, .jg-viewer';
+  var SKIP = '.site-nav, .site-footer, .pager, .jg-viewer';
 
   function fullSrc(img) {
     var src = img.getAttribute('src') || '';
@@ -30,9 +30,9 @@
   }
 
   function captionFor(img) {
-    var item = img.closest('.jg-tile, .item, .item-wrapper, .card, .embla__slide');
+    var item = img.closest('.jg-tile');
     if (item) {
-      var t = item.querySelector('.jg-tile__title, .item-title, .card-title, .mbr-gallery-title');
+      var t = item.querySelector('.jg-tile__title');
       if (t && t.textContent.trim()) return t.textContent.trim().replace(/\s+/g, ' ');
     }
     var alt = (img.getAttribute('alt') || '').trim();
