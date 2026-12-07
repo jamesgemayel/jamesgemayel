@@ -663,7 +663,7 @@ html.jg-viewer-open body {
   color: #f2f2ee;
   display: grid;
   grid-template-rows: 1fr auto;
-  touch-action: pan-y pinch-zoom;
+  touch-action: none;
   -webkit-user-select: none;
   user-select: none;
 }
@@ -678,6 +678,8 @@ html.jg-viewer-open body {
   align-items: center;
   justify-content: center;
   padding: 3.5rem 4.5rem 0.5rem;
+  overflow: hidden;
+  touch-action: none;
 }
 
 .jg-viewer__img {
@@ -687,7 +689,15 @@ html.jg-viewer-open body {
   background: #ffffff;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
   transition: opacity 0.15s ease;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  cursor: zoom-in;
+  -webkit-user-drag: none;
 }
+
+.jg-viewer__img.is-animating { transition: opacity 0.15s ease, transform 0.2s ease; }
+.jg-viewer.is-zoomed .jg-viewer__img { cursor: grab; box-shadow: none; }
+.jg-viewer.is-zoomed .jg-viewer__img:active { cursor: grabbing; }
 
 .jg-viewer__img.is-loading {
   opacity: 0.85;
@@ -749,6 +759,13 @@ html.jg-viewer-open body {
 .jg-viewer__prev { left: 1rem; top: 50%; transform: translateY(-50%); }
 .jg-viewer__next { right: 1rem; top: 50%; transform: translateY(-50%); }
 .jg-viewer__close { right: 1rem; top: 0.75rem; font-size: 1.8rem; }
+.jg-viewer__zin { right: 4.5rem; top: 0.75rem; font-size: 1.9rem; }
+.jg-viewer__zout { right: 8rem; top: 0.75rem; font-size: 1.9rem; }
+.jg-viewer__btn:disabled { opacity: 0.3; cursor: default; }
+.jg-viewer.is-zoomed .jg-viewer__btn { background: rgba(24, 24, 22, 0.78) !important; }
+.jg-viewer.is-zoomed .jg-viewer__btn:hover { background: rgba(24, 24, 22, 0.95) !important; }
+.jg-viewer__btn { z-index: 2; }
+.jg-viewer__bar { position: relative; z-index: 1; background: #181816; }
 
 @media (max-width: 767px) {
   .jg-viewer__stage {
@@ -764,6 +781,9 @@ html.jg-viewer-open body {
   }
   .jg-viewer__prev { left: auto; right: 4rem; }
   .jg-viewer__next { right: 0.75rem; }
+  .jg-viewer__close { right: 0.75rem; top: 0.6rem; width: 2.6rem; height: 2.6rem; }
+  .jg-viewer__zin { right: 4rem; top: 0.6rem; width: 2.6rem; height: 2.6rem; }
+  .jg-viewer__zout { right: 7.25rem; top: 0.6rem; width: 2.6rem; height: 2.6rem; }
   .jg-viewer__bar {
     padding-right: 8.5rem;
     min-height: 3.6rem;
