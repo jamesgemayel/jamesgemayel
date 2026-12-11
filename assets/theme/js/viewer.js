@@ -209,8 +209,8 @@
     list = [];
     Array.prototype.forEach.call(document.images, function (img) {
       if (!isEligible(img) || !isShown(img)) return;
-      var key = img.getAttribute('src');
-      if (seen[key]) return;      // carousels repeat their slides
+      var key = fullSrc(img);
+      if (seen[key]) return;      // the same picture shown twice (cover and gallery)
       seen[key] = true;
       list.push(img);
     });
