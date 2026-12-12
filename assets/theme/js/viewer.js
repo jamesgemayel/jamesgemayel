@@ -15,6 +15,8 @@
   var SKIP = '.site-nav, .site-footer, .pager, .jg-viewer';
 
   function fullSrc(img) {
+    var full = img.getAttribute('data-full');
+    if (full) return full;
     var src = img.getAttribute('src') || '';
     var name = src.split('/').pop();
     return HIRES[name] ? src.replace(name, HIRES[name]) : (img.currentSrc || img.src);
