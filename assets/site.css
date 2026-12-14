@@ -599,6 +599,38 @@ a.pager__link:hover .pager__title { text-decoration: underline; text-underline-o
 .titleblock dd { margin: 0; font-size: 0.84rem; color: var(--jg-ink); line-height: 1.35; }
 .p-head__logo { bottom: auto; top: clamp(1.5rem, 3.5vw, 2.75rem); }
 
+/* ---------- Company facts (Algeco) ---------- */
+.company { padding: 0 var(--g); }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--jg-ink);
+  border-bottom: 1px solid var(--jg-line);
+}
+.stats div { padding: 0.7rem 1rem 0.8rem 0; border-right: 1px solid var(--jg-line); margin-right: 1rem; }
+.stats div:last-child { border-right: 0; margin-right: 0; }
+.stats dt { font-size: 0.68rem; color: var(--jg-stone); }
+.stats dd { margin: 0.15rem 0 0; font-family: var(--jg-display); font-size: clamp(1.5rem, 2.6vw, 2.3rem); letter-spacing: 0.02em; line-height: 1; }
+.stats .unit { font-family: var(--jg-text); font-size: 0.85rem; letter-spacing: 0; margin-left: 0.25rem; }
+.stats .stats__words { font-family: var(--jg-text); font-size: 0.9rem; letter-spacing: 0; line-height: 1.35; padding-top: 0.25rem; }
+.company__lead { max-width: 70ch; margin-top: 1.2rem; font-size: 0.9rem; color: #3a3a3a; }
+.company__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem var(--g); margin-top: 1.5rem; }
+.company__cols h3 { font-family: var(--jg-display); font-size: 1.2rem; letter-spacing: 0.04em; line-height: 1; padding-bottom: 0.4rem; border-bottom: 1px solid var(--jg-line); margin-bottom: 0.5rem; }
+.company__cols p { font-size: 0.82rem; line-height: 1.55; color: #3a3a3a; margin: 0; }
+.company__link { margin-top: 1.25rem; }
+@media (max-width: 900px) {
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stats div:nth-child(3) { border-right: 0; }
+  .company__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats div:nth-child(3) { border-right: 1px solid var(--jg-line); }
+  .stats div:nth-child(2n) { border-right: 0; }
+  .company__cols { grid-template-columns: 1fr; }
+}
+
 /* ---------- Galleries ---------- */
 
 /* Justified rows: every image keeps its proportions, rows fill the width,
